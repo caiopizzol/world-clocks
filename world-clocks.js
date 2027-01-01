@@ -5,7 +5,7 @@ let map = null;
 let markers = [];
 let showUnpinned = false;
 
-const DEFAULT_CITIES = ["London", "São Paulo", "New Delhi", "Denver", "San Francisco", "Kyiv"];
+const DEFAULT_CITIES = ["London", "Sao Paulo", "New Delhi", "Denver", "San Francisco", "Kyiv"];
 
 const STORAGE_KEY = "world-clocks-pinned";
 const THEME_KEY = "world-clocks-theme";
