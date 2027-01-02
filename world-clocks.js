@@ -330,6 +330,9 @@ async function initMap() {
   map.on("dragstart zoomstart", () => {
     if (!fitting) exploring = true;
   });
+  map.getContainer().addEventListener("keydown", (e) => {
+    if (e.key.startsWith("Arrow")) exploring = true;
+  });
   new ResizeObserver(() => {
     fitting = true;
     if (!exploring) {
