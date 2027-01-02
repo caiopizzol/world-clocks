@@ -297,7 +297,9 @@ async function initMap() {
   } catch {}
   if (!restoredView) fitMap();
   let exploring = restoredView;
+  let fitting = false;
   map.on("moveend", () => {
+    if (!exploring) return;
     const center = map.getCenter();
     localStorage.setItem(
       MAP_VIEW_KEY,
@@ -326,11 +328,16 @@ async function initMap() {
   map.zoomControl.getContainer().appendChild(resetButton);
 
   map.on("dragstart zoomstart", () => {
-    exploring = true;
+    if (!fitting) exploring = true;
   });
   new ResizeObserver(() => {
+    fitting = true;
+    if (!exploring) {
+      map.options.minZoom = 0;
+      fitMap();
+    }
     updateZoomLimit();
-    if (!exploring) fitMap();
+    fitting = false;
   }).observe(document.getElementById("map"));
 }
 
@@ -383,7 +390,9 @@ function renderMarkers() {
       title: `Unpin ${city.name}`,
       alt: `Unpin ${city.name}`,
     }).addTo(map);
-    marker.on("click", () => removeCity(i));
+    marker.on("click", (e) => {
+      if (!e.propagatedFrom) removeCity(i);
+    });
 
     const tooltipContent =
       '<div class="city-label">' +
